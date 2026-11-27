@@ -5,6 +5,8 @@
 **Date:** November 20, 2026  
 **Status:** Includes the author's personal reflection.
 
+**Last updated:** November 27, 2026
+
 ## Implementation
 
 `src/env/robotaxi.py` defines `RoboTaxiEnv(BaseEnv)`. The original `base.py` is unchanged. The new environment supplies the same initialization, reset, observation, and five-value step interface. State and observation objects are Equinox pytrees; the numerical simulation uses JAX throughout. Both `jax.jit` and `jax.vmap` are supported.
@@ -108,13 +110,7 @@ The implementation addresses three concrete issues in the starter: a radius-one 
 
 ## Personal Reflection 1
 
-The main thing I needed to understand in this assignment was how the different parts of the environment work together. It is easier for me to understand something when I separate it into smaller steps instead of just reading the theory.
-
-In this environment, the action controls acceleration and steering, the bicycle model updates the vehicle position, and then the environment checks collisions and calculates the reward. The kinematic bicycle model is a reasonable choice because we do not need fully realistic vehicle physics for this task.
-
-One important technical problem in the implementation was collision detection. Since both the vehicle and obstacles have radius 1, a collision happens when the distance between their centers is 2 or less. The implementation also checks movement between simulation steps, which helps prevent missed collisions. These cases are covered by tests.
-
-The environment is still simplified. For example, it does not simulate all real vehicle forces, and the agent does not directly observe moving-obstacle velocities. If I continued this assignment, I would try more difficult maps and moving obstacles to see how the environment and navigation behave in different situations.
+Actually, really cool assignment, so it was interesting to learn about the environment more and how taxi iterate with it. The main problem, i think, it understand the theoretical part of physics and interactions, and somewhere tell AI agent to improve something:) I use for this assignment kinematic bicycle model, that has acceleration and steering, and also drag. So maybe it's simple vehicle, but i think for first time it's fine. Maybe if i decide to somehow play with it in future, i try to do a fully car physics like if it really fast turn left or right it will go drift and so on. Also it will be interesting limit the vision of agent, so it needs move head to see what does environment has around.
 
 ## Sources
 

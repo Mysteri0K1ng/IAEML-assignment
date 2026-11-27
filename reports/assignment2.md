@@ -5,6 +5,8 @@
 **Date:** November 20, 2026  
 **Status:** Includes the author's personal reflection.
 
+**Last updated:** November 27, 2026
+
 ## Objective and experimental setup
 
 The task is to reach the destination without colliding, using the continuous acceleration and steering actions from Assignment 1. `src/algorithms/ppo.py` implements PPO directly with JAX and Optax. There is no imitation-learning stage, expert-action dataset, or hand-coded steering added to the learned action. The waypoint controller in `evaluate.py` is a separate baseline.
@@ -109,13 +111,7 @@ Implementation checks focus on errors that can silently invalidate RL: a return 
 
 ## Personal Reflection 2
 
-The main difficulty for me in reinforcement learning was connecting theoretical concepts with their practical implementation. I also understood actor–critic as two parts: the actor chooses actions, and the critic evaluates them. In this assignment, PPO uses these ideas to improve the policy. Looking at the training process step by step makes it easier to understand: collect experiences, calculate advantages, update the networks, and repeat.
-
-The most interesting result is that the trained agent achieved a 91.41% success rate, compared with 70.31% for the heuristic policy. This shows that the agent learned to navigate the tested environment better than the baseline. However, it does not mean that it will work equally well on completely different maps.
-
-Another important part is handling episode termination correctly, especially the difference between reaching a terminal state and a time limit. Mistakes here can affect the advantage calculation and training.
-
-If I continued the experiments, I would test the model on unseen maps and with different moving obstacles. I think this would help understand whether the agent really learned a useful navigation strategy or mainly adapted to the training environment.
+Actually, i have not good feeling for RL, because had bad experience with one course, not this<3, but i understand that it really cool area that i will try to understand with more enjoyable experience. So, i think most interesting part of RL is a optimizations with JAX, like parallel environment runs, and some kind of stuff. I be honest, i am not really go deep to code, and maybe it wrote not good, but it's what it's. The most limitation that i have is a results without generalization to unseen environment, so if i will continue i do it to check what the model can produce on unseen environment, maybe it will really worse. I wasn't talk about PPO, so, it seems cool with clipped objective that discourage large updates, so policy more stable for this.
 
 ## Sources and attribution
 

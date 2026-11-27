@@ -4,7 +4,7 @@ Author: **Nikita Shankin**. Based on the [InnoRL starter repository](https://git
 
 This project implements a JAX bicycle-model vehicle environment and a JAX/Optax PPO experiment. It includes tests, training logs, baseline comparisons, a numeric inference checkpoint, headless MP4 recordings, and English technical reports.
 
-The reports include Nikita's personal reflections, supplied on November 20, 2026.
+The reports include Nikita's personal reflections, updated on November 27, 2026.
 
 ## Deliverables
 

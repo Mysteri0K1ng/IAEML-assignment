@@ -18,7 +18,7 @@ def included_files():
     files = []
     for name in roots:
         files += [p for p in (ROOT / name).rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"]
-    files += [ROOT / name for name in ["readme.md", "README_ASSIGNMENT.md", "requirements.txt", "requirements-lock.txt", "pyproject.toml", ".gitignore", ".gitattributes"]]
+    files += [ROOT / name for name in ["README.md", "README_ASSIGNMENT.md", "requirements.txt", "requirements-lock.txt", "pyproject.toml", ".gitignore", ".gitattributes"]]
     return sorted(set(p for p in files if p.exists()))
 
 
@@ -33,11 +33,11 @@ def main():
     provenance = {"upstream_repository": "https://github.com/InnoRL/IAEML-assignment",
                   "upstream_revision": "1056d711e166747cc485725e31f2535967b030dd",
                   "local_head_at_packaging": upstream,
-                  "author": "Nikita Shankin", "date": "2026-11-20",
+                  "author": "Nikita Shankin", "date": "2026-11-27",
                   "personal_reflection_complete": not any("**Nikita:" in (ROOT / "reports" / name).read_text(encoding="utf-8") for name in ("assignment1.md", "assignment2.md")),
                   "published_or_submitted": False,
                   "sha256": hashes}
-    manifest.write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+    manifest.write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8", newline="\n")
     output = ROOT / "output/IAEML_Nikita_Shankin.zip"
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
